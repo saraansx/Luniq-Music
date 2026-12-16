@@ -120,10 +120,6 @@ export class SpotifyAuthCore {
         return Math.floor(Date.now() / 1000);
     }
 
-    async getAnonymousToken(): Promise<SpotifyTokenResponse> {
-        return this.fetchToken();
-    }
-
     async getAccessToken(spDc: string): Promise<SpotifyTokenResponse> {
         const tokenData = await this.fetchToken(spDc);
         if (tokenData.isAnonymous) {

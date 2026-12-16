@@ -150,23 +150,6 @@
     box-shadow: 0 2px 8px rgba(29, 185, 84, 0.2);
 }
 
-/* Secondary Guest Button */
-.connect-btn.guest-secondary-btn {
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--text-main, #f0f0f2);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.connect-btn.guest-secondary-btn:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.15);
-    transform: translateY(-1px);
-}
-
-.connect-btn.guest-secondary-btn:active:not(:disabled) {
-    transform: translateY(0);
-}
-
 .connect-btn:disabled {
     opacity: 0.6;
     cursor: not-allowed;

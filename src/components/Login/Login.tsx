@@ -21,14 +21,13 @@ interface Meteor {
 
 const Login = ({ onLoginSuccess }: LoginProps) => {
     const [isLoading, setIsLoading] = useState(false);
-    const [isGuestLoading, setIsGuestLoading] = useState(false);
     const [isSuccessExiting, setIsSuccessExiting] = useState(false);
     const [appVersion, setAppVersion] = useState('1.0.0');
     const [error, setError] = useState<string | null>(null);
     const { t } = useLanguage();
 
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
-    const isBusy = isLoading || isGuestLoading;
+    const isBusy = isLoading;
     const isBusyRef = useRef(isBusy);
     const isExitingRef = useRef(isSuccessExiting);
 
@@ -191,24 +190,6 @@ const Login = ({ onLoginSuccess }: LoginProps) => {
         }
     };
 
-    const handleGuest = async () => {
-        setIsGuestLoading(true);
-        setError(null);
-        try {
-            const res = await window.ipcRenderer.invoke('spotify-guest-login');
-            if (res && res.accessToken) {
-                triggerSuccess(res);
-            } else {
-                setError(t('login.failed') || 'Guest login failed');
-                setIsGuestLoading(false);
-            }
-        } catch (err: any) {
-            console.error('Guest login failed:', err);
-            setError(err.message || t('login.failed'));
-            setIsGuestLoading(false);
-        }
-    };
-
     return (
         <main className={`login-scene ${isSuccessExiting ? 'scene-exiting' : ''}`}>
             <canvas ref={canvasRef} className="login-meteor-canvas" />
@@ -241,25 +222,6 @@ const Login = ({ onLoginSuccess }: LoginProps) => {
                             </svg>
                         )}
                         <span>{isLoading ? t('login.connecting') : t('login.continueWithSpotify')}</span>
-                    </button>
-
-                    <button
-                        className={`connect-btn guest-secondary-btn ${isGuestLoading ? 'loading' : ''}`}
-                        onClick={handleGuest}
-                        disabled={isBusy}
-                    >
-                        {isGuestLoading ? (
-                            <svg className="spinner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                <circle cx="12" cy="12" r="10" strokeOpacity="0.25" />
-                                <path d="M12 2a10 10 0 0 1 10 10" strokeOpacity="1" />
-                            </svg>
-                        ) : (
-                            <svg className="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                                <circle cx="12" cy="7" r="4" />
-                            </svg>
-                        )}
-                        <span>{isGuestLoading ? t('login.connecting') : (t('login.continueAsGuest') || 'Continue as Guest')}</span>
                     </button>
                 </div>
 

@@ -35,10 +35,6 @@ export interface StoreSchema {
     app_version?: string;
     has_starred?: boolean;
     startup_count?: number;
-    lavalinkHost?: string;
-    lavalinkPort?: number;
-    lavalinkPassword?: string;
-    lavalinkSecure?: boolean;
     floatingLyricsEnabled?: boolean;
     floatingLyricsBounds?: {
         x?: number;
@@ -105,10 +101,6 @@ export const schema = {
     app_version: { type: 'string' },
     has_starred: { type: 'boolean', default: false },
     startup_count: { type: 'number', default: 0 },
-    lavalinkHost: { type: 'string', default: 'us1.visihost.in' },
-    lavalinkPort: { type: 'number', default: 3059 },
-    lavalinkPassword: { type: 'string', default: 'aeronova' },
-    lavalinkSecure: { type: 'boolean', default: false },
     floatingLyricsEnabled: { type: 'boolean', default: true },
     floatingLyricsBounds: {
         type: 'object',

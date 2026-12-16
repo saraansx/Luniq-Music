@@ -24,23 +24,6 @@ export function registerSpotifyHandlers() {
         }
     });
 
-    ipcMain.handle('spotify-guest-login', async () => {
-        try {
-            const credentials = await spotifyAuth.getAnonymousToken();
-            store.set('spotify_access_token', credentials.accessToken);
-            store.set('spotify_cookies', credentials.cookies);
-            store.set('spotify_expires_at', credentials.expiration);
-            return credentials;
-        } catch (error: any) {
-            console.error('Spotify Guest Login Error:', error);
-            return null;
-        }
-    });
-
-
-
-
-
     ipcMain.handle('get-spotify-credentials', async (_event, forceRefresh: boolean = false) => {
         const token = store.get('spotify_access_token');
         const expiration = store.get('spotify_expires_at');
@@ -53,24 +36,7 @@ export function registerSpotifyHandlers() {
                 const spDcCookie = cookies?.find((c: any) => c.name === 'sp_dc');
 
                 if (!spDcCookie) {
-                    if (!activeRefreshPromise) {
-                        activeRefreshPromise = spotifyAuth.getAnonymousToken()
-                            .then((newCreds: any) => {
-                                store.set('spotify_access_token', newCreds.accessToken);
-                                store.set('spotify_cookies', newCreds.cookies);
-                                store.set('spotify_expires_at', newCreds.expiration);
-                                return newCreds;
-                            })
-                            .finally(() => {
-                                activeRefreshPromise = null;
-                            });
-                    }
-                    try {
-                        const newCreds = await activeRefreshPromise;
-                        return newCreds;
-                    } catch (e) {
-                        return null;
-                    }
+                    return null;
                 }
 
                 if (!activeRefreshPromise) {

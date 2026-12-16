@@ -4,7 +4,7 @@ export type AudioQuality = '96' | '128' | '256' | '320';
 export type DownloadQuality = '96' | '128' | '256' | '320';
 export type AudioFormat = 'mp4' | 'webm';
 export type DownloadFormat = 'mp4' | 'webm';
-export type AudioEngine = 'youtubei' | 'ytdlp' | 'lavalink';
+export type AudioEngine = 'youtubei' | 'ytdlp';
 
 interface PlaybackContextType {
   audioQuality: AudioQuality;
@@ -113,7 +113,7 @@ export const PlaybackProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         }
 
         const savedAudioEngine = await window.ipcRenderer?.invoke('get-setting', 'audioEngine');
-        if (savedAudioEngine !== null && savedAudioEngine !== undefined) {
+        if (savedAudioEngine === 'youtubei' || savedAudioEngine === 'ytdlp') {
           setAudioEngineState(savedAudioEngine);
         }
 

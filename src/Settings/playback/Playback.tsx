@@ -146,8 +146,7 @@ const Playback: React.FC<PlaybackProps> = ({ accessToken }) => {
 
     const AUDIO_ENGINES: { value: AudioEngine; label: string }[] = [
         { value: 'youtubei', label: t('playback.engineYoutubei') },
-        { value: 'ytdlp', label: t('playback.engineYtdlp') },
-        { value: 'lavalink', label: t('playback.engineLavalink') || 'Lavalink (Guest / Cloud)' }
+        { value: 'ytdlp', label: t('playback.engineYtdlp') }
     ];
     
     const DOWNLOAD_QUALITIES: { value: DownloadQuality; label: string }[] = [
